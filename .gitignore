@@ -1,0 +1,285 @@
+# =============================================================================
+# Distributed Training Deep Dive — .gitignore
+# =============================================================================
+
+# ── Python ──────────────────────────────────────────────────────────────────
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+*.pyd
+
+# Distribution / Packaging
+.Python
+build/
+dist/
+eggs/
+.eggs/
+*.egg-info/
+*.egg
+MANIFEST
+sdist/
+wheels/
+pip-wheel-metadata/
+share/python-wheels/
+
+# Virtual environments
+.env
+.venv
+env/
+venv/
+ENV/
+env.bak/
+venv.bak/
+
+# ── Jupyter Notebook ─────────────────────────────────────────────────────────
+.ipynb_checkpoints/
+*/.ipynb_checkpoints/
+profile_default/
+ipython_config.py
+
+# ── NumPy / PyTorch / Distributed framework cache ────────────────────────────
+*.npy
+*.npz
+*.pkl
+*.pickle
+*.joblib
+*.pt
+*.pth
+*.bin
+*.safetensors
+*.onnx
+*.ckpt
+
+# Framework caches (PyTorch DDP, FSDP, DeepSpeed, Megatron-LM)
+.torch_cache/
+.deepspeed_cache/
+.megatron_cache/
+.accelerate_cache/
+
+# ── NCCL / MPI / Collective Communication ───────────────────────────────────
+# NCCL debug log (NCCL_DEBUG=INFO 시 생성)
+nccl_*.log
+*.nccl_log
+.nccl/
+
+# MPI hostfile / temporary
+hostfile
+hosts.txt
+mpirun_*.log
+
+# Distributed launch artifacts (torchrun, deepspeed launcher)
+torchrun_*.log
+deepspeed_*.log
+elastic_*.log
+
+# ── DeepSpeed / ZeRO / FSDP ─────────────────────────────────────────────────
+# ZeRO-Offload / ZeRO-Infinity 의 CPU·NVMe swap 디렉토리
+zero_offload/
+nvme_offload/
+zero_stage_3_*/
+
+# DeepSpeed config / output
+ds_config_*.json.bak
+ds_report.txt
+
+# FSDP sharded checkpoint (각 rank 별 shard)
+fsdp_shards/
+sharded_state_dict/
+*.distcp
+
+# Megatron-LM checkpoint (TP + PP + DP combined shard)
+mp_rank_*/
+iter_*/
+megatron_ckpt/
+
+# ── Pipeline Parallelism / Activation ───────────────────────────────────────
+# Activation checkpoint (gradient checkpointing intermediate)
+activation_cache/
+recompute_cache/
+
+# Pipeline schedule trace (GPipe · 1F1B · Interleaved · Chimera 시각화 입력)
+pipeline_trace/
+*.pipeline_trace
+schedule_*.json
+
+# ── 학습 데이터 / Tokenizer ─────────────────────────────────────────────────
+# 사전학습 corpus / streaming dataset (Ch5-04, Ch7-01 에서 사용)
+pretrain_data/
+streaming_data/
+mds_cache/
+*.arrow
+*.parquet
+
+# Tokenizer artifact (vocab, merges)
+tokenizer_cache/
+*.sentencepiece.model
+*.bpe
+
+# ── Experiment outputs ───────────────────────────────────────────────────────
+# 생성된 시각화·통신 비용·메모리 plot (각 챕터)
+# Ch1: AllReduce ring/tree step diagram · bandwidth-latency plot · NCCL topology
+# Ch2: DDP gradient bucket overlap timeline · batch size scaling curve · no_sync ablation
+# Ch3: TP column/row split diagram · Megatron MLP·Attention AllReduce pattern
+# Ch4: GPipe bubble timeline · 1F1B activation memory · Chimera bidirectional schedule
+# Ch5: ZeRO-1/2/3 memory breakdown · FSDP forward prefetch trace · Offload PCIe BW
+# Ch6: Activation memory by sequence length · checkpoint recompute cost · SP shard
+# Ch7: 3D parallelism degree heatmap · MoE all-to-all · elastic node add/remove
+*.png
+*.jpg
+*.jpeg
+*.svg
+*.pdf
+*.gif
+*.mp4
+*.webm
+*.webp
+
+# 훈련 결과 / 체크포인트 / 프로파일링
+results/
+outputs/
+logs/
+checkpoints/
+runs/
+wandb/
+mlruns/
+tensorboard/
+tb_logs/
+lightning_logs/
+*.log
+*.csv
+*.tfevents.*
+
+# Profiler trace (torch.profiler · Nsight Systems · Nsight Compute)
+profiler_trace/
+*.qdrep
+*.nsys-rep
+*.ncu-rep
+*.json.gz
+chrome_trace_*.json
+
+# 재현 실험 산출물 (논문별)
+reproductions/patarasuk2009_ring/*.pkl
+reproductions/thakur2005_bandwidth/*.pkl
+reproductions/goyal2017_largebatch/*.pt
+reproductions/li2014_paramserver/*.pkl
+reproductions/mccandlish2018_noisescale/*.pkl
+reproductions/shoeybi2019_megatron/*.pt
+reproductions/huang2019_gpipe/*.pt
+reproductions/narayanan2019_pipedream/*.pt
+reproductions/li2021_chimera/*.pt
+reproductions/rajbhandari2020_zero/*.pt
+reproductions/ren2021_zero_offload/*.pt
+reproductions/rajbhandari2021_zero_infinity/*.pt
+reproductions/zhao2023_fsdp/*.pt
+reproductions/chen2016_checkpoint/*.pt
+reproductions/korthikanti2022_selective/*.pt
+reproductions/narayanan2021_3d/*.pt
+reproductions/lepikhin2021_gshard/*.pt
+
+# Pretrained / sharded weights
+pretrained/
+weights/
+shard_*/
+
+# ── Hyperparameter sweeps ────────────────────────────────────────────────────
+sweeps/
+optuna_studies/
+*.db
+*.sqlite
+*.sqlite3
+
+# ── IDE / Editor ─────────────────────────────────────────────────────────────
+# JetBrains (PyCharm, IntelliJ)
+.idea/
+*.iml
+*.iws
+*.ipr
+
+# VSCode
+.vscode/
+*.code-workspace
+
+# Vim / Emacs
+*.swp
+*.swo
+*~
+\#*\#
+.\#*
+
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+.DocumentRevisions-V100
+.fseventsd
+.Spotlight-V100
+.TemporaryItems
+.Trashes
+.VolumeIcon.icns
+.com.apple.timemachine.donotpresent
+
+# Windows
+Thumbs.db
+Thumbs.db:encryptable
+ehthumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+*.lnk
+
+# Linux
+.directory
+
+# ── Documentation build ──────────────────────────────────────────────────────
+docs/_build/
+docs/generated/
+site/
+.mkdocs_cache/
+
+# ── Secrets / Credentials ────────────────────────────────────────────────────
+.env.local
+.env.*.local
+secrets.py
+credentials.json
+*.pem
+*.key
+openai_api_key*
+hf_token*
+wandb_api_key*
+slurm_*.sh.bak
+
+# ── GPU / CUDA / NVLink cache ───────────────────────────────────────────────
+.nv_cache/
+.nvidia/
+*.cu.o
+.torch_extensions/
+.cutlass_cache/
+
+# ── Compiled extensions / build artifacts ────────────────────────────────────
+*.ninja
+*.ninja_log
+*.ninja_deps
+
+# Apex / FlashAttention / TransformerEngine custom kernel build
+apex_build/
+flash_attn_build/
+transformer_engine_build/
+
+# ── Miscellaneous ────────────────────────────────────────────────────────────
+.hypothesis/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+.tox/
+*.mo
+*.pot
+
+# data/ 디렉토리 (학습용 데이터 보존)
+data/
+datasets/
+raw/
+processed/
+!data/.gitkeep
